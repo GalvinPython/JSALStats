@@ -51,7 +51,7 @@ function onAuthenticated(err){
 
 //message to be sent that auth worked
 function sendAuthMSG(){
-    T.post('statuses/update', { status:'Version 1.1 Pre-Release 1 Update:\nhttps://www.reddit.com/r/JSALStats/comments/l163s5/released_version_11_prerelease_1_20th_january_2021/'})
+    T.post('statuses/update', { status:`Version 1.1 Pre-Release 2:\nJack's New Channel Is Now Tracked`})
 }
 
 var JSALSubCount;
@@ -255,6 +255,44 @@ function loop(){
 
     RickViews();
 
+
+    /* JackSucksAtClips */
+    
+    //JackSucksAtClips Sub Count
+    const JSAC = 'UCUXNOmIdsoyd5fh5TZHHO5Q';
+
+    let JSACSubs = () => {
+
+        fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${JSAC}&key=${youtubeKey}`)
+        .then(response => {
+            return response.json()
+        })
+        .then(data => {
+            console.log(data);
+            JSACSubCount = data["items"][0].statistics.subscriberCount;
+        })
+    }
+
+    JSACSubs();
+
+    //JackSucksAtClips View Count
+
+    let JSACViews = () => {
+
+        fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${JSAC}&key=${youtubeKey}`)
+        .then(response => {
+            return response.json()
+        })
+        .then(data => {
+            console.log(data);
+            JSACViewCount = data["items"][0].statistics.viewCount;
+            console.log(RickViewCount)
+        })
+
+    }
+
+    JSACViews();
+
     
     /* Don't Subscribe */
 
@@ -292,7 +330,7 @@ function sendTweet(){
     var time = today.getHours() + ":" + today.getMinutes();
     var dateandtime = date+' '+time;
 
-    T.post('statuses/update', { status:''+dateandtime+'\nJSAL ❤️\nSubs: '+JSALSubCount+'\nViews: '+JSALViewCount+'\n\nJSAS 💛\nSubs: '+JSASSubCount+'\nViews: '+JSASViewCount+'\n\nJMW 💙\nSubs: '+JMWSubCount+'\nViews: '+JMWViewCount+'\n\nJEYCFOFTAFHRX 💜\nSubs: '+RickSubCount+'\nViews: '+RickViewCount+`\n\nDon't Subscribe 🤍\nSubs: `+DSSubCount+'/800,000'})
+    T.post('statuses/update', { status:''+dateandtime+'\nJSAL ❤️\nSubs: '+JSALSubCount+'\nViews: '+JSALViewCount+'\n\nJSAS 💛\nSubs: '+JSASSubCount+'\nViews: '+JSASViewCount+'\n\nJMW 💙\nSubs: '+JMWSubCount+'\nViews: '+JMWViewCount+'\n\nJEYCFOFTAFHRX 💜\nSubs: '+RickSubCount+'\nViews: '+RickViewCount+'JSAC:\nSubs: '+JSACSubCount+'\nViews: '+JSACViewCount+`\n\nDon't Subscribe 🤍\nSubs: `+DSSubCount+'/800,000'})
 }
 
 setInterval(sendTweet, 1000*60*60)
