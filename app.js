@@ -1,4 +1,4 @@
-/*A Twitter Bot For JackMasseyWelsh's YouTube Statistics*/
+/*A Twitter Bot For Jack Massey Welsh's YouTube Statistics*/
 
 const { access } = require("fs")
 var Twit = require("twit")
@@ -36,7 +36,7 @@ function onAuthenticated(err){
 
 //message to be sent that auth worked
 function sendAuthMSG(){
-    T.post('statuses/update', { status:'Version 2.3 (1/3/21):\n\n-Subs and Views counts should be replaced with M or K instead of zeros'})
+    T.post('statuses/update', { status:'Bot Restarted\nVersion 2.4.2'})
 }
 
 var JSALSubCount;
@@ -52,6 +52,9 @@ var RickViewCount;
 var JSACSubCount 
 var JSACViewCount;
 var DSSubCount;
+
+var JSALSubCountChange;
+var JSALSubCountNew = 0;
 
 function loop(){
 
@@ -89,6 +92,9 @@ function loop(){
             console.log(data);
             JSALSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0.0a');
             console.log(JSALSubCount);
+
+            JSALSubCountChange = JSALSubCountNew - JSALSubCount
+            JSALSubCountNew = JSALSubCount
         })
     }
 
@@ -125,7 +131,7 @@ function loop(){
         })
         .then(data => {
             console.log(data);
-            JSASSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0 a');
+            JSASSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0a');
             console.log(JSASSubCount)
         })
     }
@@ -164,7 +170,7 @@ function loop(){
         })
         .then(data => {
             console.log(data);
-            JMWSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0 a');
+            JMWSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0a');
             console.log(JMWSubCount)
         })
     }
@@ -203,7 +209,7 @@ function loop(){
         })
         .then(data => {
             console.log(data);
-            JSAGSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0 a');
+            JSAGSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0a');
             console.log(JSAGSubCount)
         })
     }
@@ -242,7 +248,7 @@ function loop(){
         })
         .then(data => {
             console.log(data);
-            RickSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0 a');
+            RickSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0a');
         })
     }
 
@@ -280,7 +286,7 @@ function loop(){
         })
         .then(data => {
             console.log(data);
-            JSACSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0 a');
+            JSACSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0a');
             console.log(JSACSubCount)
         })
     }
@@ -320,7 +326,7 @@ function loop(){
         })
         .then(data => {
             console.log(data);
-            DSSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0 a');
+            DSSubCount = numeral(data["items"][0].statistics.subscriberCount).format('0a');
             console.log(DSSubCount)
         })
     }
@@ -343,7 +349,7 @@ function sendTweet(){
     var time = today.getHours() + ":" + today.getMinutes();
     var dateandtime = date+' '+time;
 
-    T.post('statuses/update', { status:'🕒'+dateandtime+'\n\nJSAL:\nSubs: '+JSALSubCount+'\nViews: '+JSALViewCount+'\n\nJSAS:\nSubs: '+JSASSubCount+'\nViews: '+JSASViewCount+'\n\nJMW:\nSubs: '+JMWSubCount+'\nViews: '+JMWViewCount+'\n\nJSAG:\nSubs: '+JSAGSubCount+'\nViews: '+JSAGViewCount+'\n\nHiRickX:\nSubs: '+RickSubCount+'\nViews: '+RickViewCount+'\n\nJSAC:\nSubs: '+JSACSubCount+'\nViews: '+JSACViewCount+`\n\nDS: `+DSSubCount+'/1M'})
+    T.post('statuses/update', { status:'🕒 '+dateandtime+'\n\nJSAL:\nSubs: '+JSALSubCount+' (+'+JSALSubCountChange+')\nViews: '+JSALViewCount+'\n\nJSAS:\nSubs: '+JSASSubCount+'\nViews: '+JSASViewCount+'\n\nJMW:\nSubs: '+JMWSubCount+'\nViews: '+JMWViewCount+'\n\nJSAG:\nSubs: '+JSAGSubCount+'\nViews: '+JSAGViewCount+'\n\nHiRickX:\nSubs: '+RickSubCount+'\nViews: '+RickViewCount+'\n\nJSAC:\nSubs: '+JSACSubCount+'\nViews: '+JSACViewCount+`\n\nDS: `+DSSubCount+'/1M'})
 }
 
 setInterval(sendTweet, 1000*60*60*6)
